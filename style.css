@@ -1,0 +1,119 @@
+:root {
+  color-scheme: dark;
+  --sea: #102c36;
+  --paper: #f3edda;
+  --muted: #b2c4bf;
+  --line: #547078;
+  --coral: #ffa48b;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--sea);
+  color: var(--paper);
+  font-family: Arial, sans-serif;
+}
+
+main {
+  width: min(100% - 2rem, 42rem);
+  margin: 0 auto;
+}
+
+header, .status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+header {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .9rem;
+}
+
+.wordmark, h1 {
+  font-family: Georgia, serif;
+}
+
+.wordmark {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: -.07em;
+}
+
+.dive {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: clamp(1rem, 5vw, 3rem);
+  margin: clamp(2rem, 9vh, 5rem) 0;
+}
+
+.gauge {
+  position: relative;
+  border-left: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    to bottom, var(--line) 0 1px, transparent 1px 24px
+  ) left top / 9px 100% no-repeat;
+}
+
+#krill {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 37px;
+  color: var(--coral);
+  transition: top .45s ease;
+}
+
+.status, .topic, label {
+  font-family: ui-monospace, monospace;
+  font-size: .85rem;
+}
+
+.status, #instruction { color: var(--muted); }
+.topic { color: var(--coral); margin: 2.5rem 0 .6rem; }
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  line-height: 1.08;
+  font-weight: normal;
+  margin: 0;
+}
+
+#instruction, #result { line-height: 1.5; }
+form { margin-top: 2rem; }
+label { display: block; margin-bottom: .5rem; }
+
+input {
+  width: 100%;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #0c242d;
+  color: var(--paper);
+  font: inherit;
+}
+
+button {
+  margin-top: .8rem;
+  padding: .75rem 1.1rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--sea);
+  font: bold 1rem Arial, sans-serif;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+#result:not(:empty) { border-top: 1px solid var(--line); margin-top: 1.5rem; }
+#result strong { color: var(--coral); }
+#result p { margin: .8rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #krill { transition: none; }
+}
