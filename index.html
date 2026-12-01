@@ -4,38 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Business Studies Krillion</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #102c26;
-      color: #fff9e8;
-      font-family: system-ui, sans-serif;
-    }
-
-    main {
-      max-width: 36rem;
-      margin: 2rem;
-      border-top: 4px solid #b8e875;
-    }
-
-    h1 {
-      margin: 1.5rem 0 0;
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      line-height: 1.05;
-    }
-
-    p {
-      font-size: 1.2rem;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="prompts.js" defer></script>
+  <script src="game.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Business Studies Krillion</h1>
-    <p>Game coming soon.</p>
+    <header>
+      <span class="wordmark">krillion.</span>
+      <span>Business Studies Edition</span>
+    </header>
+
+    <div class="dive">
+      <aside class="gauge" aria-hidden="true">
+        <svg id="krill" viewBox="0 0 64 48" fill="none">
+          <g stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M48 18 Q36 11 21 22 Q15 26 11 22
+                     Q13 33 25 32 Q40 30 48 18Z" fill="currentColor"/>
+            <path d="m12 24-8-6 2 8-3 3 10-1
+                     M44 17 Q52 5 62 8 M45 18 Q54 11 61 14
+                     M24 31l-3 7 M31 29l-2 8 M37 26l1 7"/>
+          </g>
+          <circle cx="43" cy="18" r="1.6" fill="#102c36"/>
+        </svg>
+      </aside>
+
+      <section class="board" aria-labelledby="prompt">
+        <div class="status">
+          <span id="round"></span>
+          <span id="score">0 pts</span>
+        </div>
+        <p id="topic" class="topic"></p>
+        <h1 id="prompt"></h1>
+        <p id="instruction">Find a correct answer your classmates might overlook.</p>
+
+        <form id="entry">
+          <label for="answer">Your answer</label>
+          <input id="answer" autocomplete="off" required>
+          <button type="submit">Lock in answer</button>
+        </form>
+
+        <div id="result" role="status"></div>
+        <button id="next" type="button" hidden>Next prompt</button>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to play this dive.</noscript>
   </main>
 </body>
 </html>
